@@ -1,0 +1,388 @@
+:root {
+  --bg: var(--figma-color-bg, #ffffff);
+  --bg-secondary: var(--figma-color-bg-secondary, #f5f5f5);
+  --bg-hover: var(--figma-color-bg-hover, #f0f0f0);
+  --bg-selected: rgba(98, 0, 255, 0.08);
+  --text: var(--figma-color-text, #1e1e1e);
+  --text-secondary: var(--figma-color-text-secondary, #757575);
+  --border: var(--figma-color-border, #e5e5e5);
+  --brand: #6200ff;
+  --brand-hover: #4f00cc;
+  --brand-text: #ffffff;
+  --pass: #14ae5c;
+  --pass-bg: rgba(20, 174, 92, 0.12);
+  --fail: #f24822;
+  --fail-bg: rgba(242, 72, 34, 0.12);
+  --warn: #e69c00;
+  --warn-bg: rgba(230, 156, 0, 0.14);
+  --muted: #9e9e9e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 12px/1.4 Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100%;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.logomark {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.logomark svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.selection {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.clear {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 6px 8px;
+  font-weight: 600;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+.clear:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.analyze {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 6px;
+  background: var(--brand);
+  color: var(--brand-text);
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.analyze:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+
+.analyze:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.content {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty,
+.error {
+  padding: 16px 12px;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.error {
+  background: var(--fail-bg);
+  color: var(--fail);
+}
+
+.frame {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.frame.is-fail {
+  border-color: rgba(242, 72, 34, 0.35);
+}
+
+.frame.is-pass {
+  border-color: rgba(20, 174, 92, 0.35);
+}
+
+.frame-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 10px 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.frame-header:hover {
+  background: var(--bg-hover);
+}
+
+.chevron {
+  width: 8px;
+  color: var(--text-secondary);
+  flex: 0 0 auto;
+}
+
+.frame-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.frame-name {
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frame-meta {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.grade {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.grade.pass {
+  background: var(--pass-bg);
+  color: var(--pass);
+}
+
+.grade.fail {
+  background: var(--fail-bg);
+  color: var(--fail);
+}
+
+.grade.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.grade.muted {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.scorecard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 0 10px 10px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  font-size: 11px;
+}
+
+.metric.featured {
+  grid-column: 1 / -1;
+  padding: 8px 10px;
+}
+
+.metric.featured .label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.metric.featured .value {
+  font-size: 16px;
+}
+
+.metric .label {
+  color: var(--text-secondary);
+}
+
+.metric .value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.metric.pass .value {
+  color: var(--pass);
+}
+
+.metric.fail .value {
+  color: var(--fail);
+}
+
+.layers {
+  border-top: 1px solid var(--border);
+}
+
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.layer:first-child {
+  border-top: 0;
+}
+
+.layer:hover {
+  background: var(--bg-selected);
+}
+
+.layer .grade {
+  flex: 0 0 auto;
+}
+
+.layer-preview {
+  min-width: 0;
+  flex: 1;
+  color: var(--text);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-layers {
+  padding: 10px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.skipped {
+  border-top: 1px solid var(--border);
+}
+
+.skipped-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.skipped-header:hover {
+  background: var(--bg-hover);
+}
+
+.skipped-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.skipped-title {
+  display: block;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.skipped-reason {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.skipped-layer {
+  padding-left: 26px;
+}
+
+.skipped-layer .layer-preview {
+  color: var(--text-secondary);
+}
